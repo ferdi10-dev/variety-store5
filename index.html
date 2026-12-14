@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VARIETY STORE - Your One-Stop Shopping Destination</title>
+  <meta name="description" content="Variety Store - Belanja mudah, harga hemat. Alat tulis, aksesoris, kosmetik, mainan, dan kebutuhan harian lengkap!">
+
+  <!-- External resources -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+  <!-- ============================================
+       NAVBAR
+  ============================================ -->
+  <nav class="navbar" id="navbar">
+    <div class="logo">
+      <div class="logo-icon"><i class="fas fa-store"></i></div>
+      <div class="logo-text">VARIETY<small>Store</small></div>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Beranda</a></li>
+      <li><a href="#categories">Kategori</a></li>
+      <li><a href="#products">Produk</a></li>
+      <li><a href="#about">Tentang</a></li>
+      <li><a href="#location">Lokasi</a></li>
+      <li><a href="#gallery">Galeri</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="hamburger" onclick="toggleMenu()">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ============================================
+       HERO SECTION
+  ============================================ -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <span class="promo-badge">👋 Selamat Datang di Variety Store</span>
+      <h1>Belanja <span class="highlight">Mudah</span>,<br>Harga <span class="highlight">Hemat</span></h1>
+      <p>Temukan alat tulis, aksesoris, kosmetik, mainan, dan kebutuhan harian lainnya. Semua dalam satu tempat!</p>
+      <div class="hero-btns">
+        <a href="#products" class="btn btn-primary">
+          <i class="fas fa-shopping-bag"></i> Belanja Sekarang
+        </a>
+        <a href="https://wa.me/6282229059996?text=Halo%20Variety%20Store,%20saya%20mau%20tanya%20produk" target="_blank" class="btn btn-outline">
+          <i class="fab fa-whatsapp"></i> Chat Admin
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="num" id="statProducts">0</div>
+          <div class="label">Produk</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num" id="statCategories">6</div>
+          <div class="label">Kategori</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num"><i class="fab fa-whatsapp"></i></div>
+          <div class="label">Pesan via WhatsApp</div>
+        </div>
+      </div>
+    </div>
+    <a href="#categories" class="scroll-down"><i class="fas fa-chevron-down"></i></a>
+  </section>
+
+  <!-- ============================================
+       CATEGORIES SECTION
+  ============================================ -->
+  <section class="categories-section" id="categories">
+    <div class="section-title reveal">
+      <span class="subtitle">Jelajahi Kategori</span>
+      <h2>Belanja Sesuai <span class="highlight">Kebutuhanmu</span></h2>
+      <div class="line"></div>
+      <p>Berbagai kategori produk lengkap untuk memenuhi kebutuhan harianmu</p>
+    </div>
+    <div class="categories-grid">
+      <div class="category-card reveal" onclick="filterProduct('Alat Tulis')">
+        <div class="category-icon cat-purple"><i class="fas fa-pen-fancy"></i></div>
+        <h3>Alat Tulis</h3>
+        <p>Pulpen, pensil, buku</p>
+      </div>
+      <div class="category-card reveal" onclick="filterProduct('Aksesoris')">
+        <div class="category-icon cat-pink"><i class="fas fa-gem"></i></div>
+        <h3>Aksesoris</h3>
+        <p>Perhiasan, tas</p>
+      </div>
+      <div class="category-card reveal" onclick="filterProduct('Kosmetik')">
+        <div class="category-icon cat-orange"><i class="fas fa-spa"></i></div>
+        <h3>Kosmetik</h3>
+        <p>Skincare, makeup</p>
+      </div>
+      <div class="category-card reveal" onclick="filterProduct('Mainan')">
+        <div class="category-icon cat-green"><i class="fas fa-gamepad"></i></div>
+        <h3>Mainan</h3>
+        <p>Hiburan & edukasi</p>
+      </div>
+      <div class="category-card reveal" onclick="filterProduct('Elektronik')">
+        <div class="category-icon cat-blue"><i class="fas fa-plug"></i></div>
+        <h3>Elektronik</h3>
+        <p>Gadget mini</p>
+      </div>
+      <div class="category-card reveal" onclick="filterProduct('Perawatan')">
+        <div class="category-icon cat-red"><i class="fas fa-pump-soap"></i></div>
+        <h3>Perawatan</h3>
+        <p>Body & personal care</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       PRODUCTS SECTION
+  ============================================ -->
+  <section id="products">
+    <div class="section-title reveal">
+      <span class="subtitle">Produk Pilihan</span>
+      <h2>Produk <span class="highlight">Terlaris</span> Kami</h2>
+      <div class="line"></div>
+      <p>Produk favorit pelanggan yang wajib kamu miliki</p>
+    </div>
+    <div class="products-filter reveal">
+      <button class="filter-btn active" onclick="filterMenu('all', this)">Semua</button>
+      <button class="filter-btn" onclick="filterMenu('Alat Tulis', this)">Alat Tulis</button>
+      <button class="filter-btn" onclick="filterMenu('Aksesoris', this)">Aksesoris</button>
+      <button class="filter-btn" onclick="filterMenu('Kosmetik', this)">Kosmetik</button>
+      <button class="filter-btn" onclick="filterMenu('Mainan', this)">Mainan</button>
+      <button class="filter-btn" onclick="filterMenu('Elektronik', this)">Elektronik</button>
+      <button class="filter-btn" onclick="filterMenu('Perawatan', this)">Perawatan</button>
+    </div>
+    <div class="products-grid" id="productsGrid"></div>
+  </section>
+
+<!-- ============================================
+       ABOUT SECTION
+  ============================================ -->
+  <section class="about" id="about">
+    <div class="about-wrap">
+      <div class="about-img-wrap reveal">
+        <div class="about-img"></div>
+        <div class="about-img-2"></div>
+      </div>
+      <div class="about-text reveal">
+        <span class="subtitle">Tentang Kami</span>
+        <h2>Toko Serba Ada <span class="highlight">untuk Kamu</span></h2>
+        <p>Variety Store hadir sebagai solusi belanja lengkap untuk semua kebutuhan harianmu. Dari alat tulis sekolah, aksesoris fashion, kosmetik, hingga mainan anak — semuanya ada di sini!</p>
+        <p>Kami berkomitmen menyediakan produk berkualitas dengan harga terjangkau, didukung pelayanan ramah dan pemesanan mudah lewat WhatsApp.</p>
+        <div class="about-features">
+          <div class="about-feat">
+            <i class="fas fa-box-open"></i>
+            <div>
+              <h4>Produk Lengkap</h4>
+              <p>Aneka kebutuhan harian</p>
+            </div>
+          </div>
+          <div class="about-feat">
+            <i class="fas fa-tags"></i>
+            <div>
+              <h4>Harga Bersaing</h4>
+              <p>Harga terjangkau</p>
+            </div>
+          </div>
+          <div class="about-feat">
+            <i class="fas fa-medal"></i>
+            <div>
+              <h4>Kualitas Terjamin</h4>
+              <p>Produk dipilih dengan teliti</p>
+            </div>
+          </div>
+          <div class="about-feat">
+            <i class="fas fa-face-smile"></i>
+            <div>
+              <h4>Pelayanan Ramah</h4>
+              <p>Siap membantu via WhatsApp</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       LOCATION SECTION
+  ============================================ -->
+  <section class="location" id="location">
+    <div class="section-title reveal">
+      <span class="subtitle" style="color:var(--accent-light)">Lokasi Kami</span>
+      <h2>Kunjungi <span class="highlight">Outlet Kami</span></h2>
+      <div class="line"></div>
+      <p>Mampir dan rasakan pengalaman belanja yang menyenangkan</p>
+    </div>
+    <div class="location-wrap">
+      <div class="map-box reveal">
+        <iframe id="mapFrame" title="Peta lokasi toko" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d253408.0293!2d106.6!3d-6.2!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f3e945e34b9d%3A0x5371bf0fdad786a2!2sJakarta!5e0!3m2!1sen!2sid!4v1700000000000" loading="lazy"></iframe>
+      </div>
+      <div class="location-info reveal">
+        <div class="info-item">
+          <div class="ico"><i class="fas fa-map-marker-alt"></i></div>
+          <div>
+            <h4>Alamat Outlet</h4>
+            <p id="storeAddress">Jl. Belanja Raya No. 88, Jakarta Pusat</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="ico"><i class="fas fa-clock"></i></div>
+          <div>
+            <h4>Jam Operasional</h4>
+            <p id="storeHours">Senin - Minggu: 09.00 - 21.00 WIB</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="ico"><i class="fas fa-phone"></i></div>
+          <div>
+            <h4>Hubungi Kami</h4>
+            <a id="storePhone" href="tel:+6281234567890">+62 812-3456-7890</a>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="ico"><i class="fab fa-google-drive"></i></div>
+          <div>
+            <h4>Google Drive</h4>
+            <a href="https://drive.google.com" target="_blank">Katalog Produk Digital</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       GALLERY SECTION
+  ============================================ -->
+  <section id="gallery">
+    <div class="section-title reveal">
+      <span class="subtitle">Galeri Foto</span>
+      <h2>Momen <span class="highlight">Berkesan</span></h2>
+      <div class="line"></div>
+      <p>Dokumentasi suasana toko dan produk terbaik kami</p>
+    </div>
+    <div class="gallery-grid reveal">
+      <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=800')"></div>
+      <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=500')"></div>
+      <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=500')"></div>
+      <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=500')"></div>
+      <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=500')"></div>
+      <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=500')"></div>
+      <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1522335789203-aaa2f6b0b2e2?w=500')"></div>
+    </div>
+    <div class="gallery-cta reveal">
+      <a href="https://photos.google.com" target="_blank" class="btn btn-purple">
+        <i class="fas fa-images"></i> Lihat Semua di Google Photos
+      </a>
+    </div>
+  </section>
+
+<!-- ============================================
+       FOOTER
+  ============================================ -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="logo" style="color:white">
+          <div class="logo-icon"><i class="fas fa-store"></i></div>
+          <div class="logo-text">VARIETY<small>Store</small></div>
+        </div>
+        <p>Toko serba ada terpercaya dengan ribuan produk pilihan. Belanja mudah, harga hemat, pelayanan ramah!</p>
+        <div class="socials">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-tiktok"></i></a>
+          <a href="https://wa.me/6282229059996" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Menu Cepat</h4>
+        <a href="#home">Beranda</a>
+        <a href="#categories">Kategori</a>
+        <a href="#products">Produk</a>
+        <a href="#about">Tentang</a>
+        <a href="#location">Lokasi</a>
+      </div>
+      <div class="footer-col">
+        <h4>Integrasi</h4>
+        <a href="https://drive.google.com" target="_blank"><i class="fab fa-google-drive"></i> Google Drive</a>
+        <a href="https://photos.google.com" target="_blank"><i class="fas fa-images"></i> Google Photos</a>
+        <a href="https://maps.google.com" target="_blank"><i class="fas fa-map"></i> Google Maps</a>
+        <a href="https://wa.me/6282229059996" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp API</a>
+      </div>
+      <div class="footer-col">
+        <h4>Kontak</h4>
+        <p id="footAddress"><i class="fas fa-map-marker-alt"></i> Jakarta, Indonesia</p>
+        <p id="footPhone"><i class="fas fa-phone"></i> +62 812-3456-7890</p>
+        <p id="footEmail"><i class="fas fa-envelope"></i> hello@varietystore.id</p>
+      </div>
+    </div>
+    <div class="copyright">© 2026 VARIETY STORE. Semua hak dilindungi.</div>
+  </footer>
+
+  <!-- ============================================
+       WHATSAPP FLOATING BUTTON
+  ============================================ -->
+  <a href="https://wa.me/6282229059996?text=Halo%20Variety%20Store,%20saya%20mau%20tanya%20produk" target="_blank" class="wa-float" title="Chat WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <!-- ============================================
+       LOGIN MODAL
+  ============================================ -->
+  <div class="modal" id="loginModal">
+    <div class="login-box">
+      <div class="login-icon"><i class="fas fa-lock"></i></div>
+      <h2>Admin Login</h2>
+      <p>Masuk ke dashboard Variety Store</p>
+      <input type="password" id="adminPass" placeholder="Masukkan Password" onkeypress="if(event.key==='Enter')doLogin()">
+      <button onclick="doLogin()"><i class="fas fa-sign-in-alt"></i> Masuk Dashboard</button>
+      <p class="hint">💡 <b>Demo:</b> password <b>admin123</b></p>
+      <br>
+      <button class="btn-admin" style="background:#999;justify-content:center;width:100%" onclick="closeModal('loginModal')">
+        <i class="fas fa-arrow-left"></i> Kembali
+      </button>
+    </div>
+  </div>
+
+  <!-- ============================================
+       DASHBOARD MODAL
+  ============================================ -->
+  <div class="modal" id="dashModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2><i class="fas fa-tachometer-alt"></i> Dashboard Admin - Variety Store</h2>
+        <button class="close-btn" onclick="closeModal('dashModal')"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="dashboard active" id="dashboard">
+        <div class="dash-tabs">
+          <button class="dash-tab active" onclick="switchTab('overview', this)">
+            <i class="fas fa-chart-line"></i> Overview
+          </button>
+          <button class="dash-tab" onclick="switchTab('adminProducts', this)">
+            <i class="fas fa-box"></i> Produk
+          </button>
+          <button class="dash-tab" onclick="switchTab('upload', this)">
+            <i class="fas fa-upload"></i> Upload
+          </button>
+          <button class="dash-tab" onclick="switchTab('report', this)">
+            <i class="fas fa-file-invoice"></i> Laporan
+          </button>
+          <button class="dash-tab" onclick="switchTab('integrations', this)">
+            <i class="fas fa-plug"></i> Integrasi
+          </button>
+        </div>
+        <div class="dash-body">
+
+          <!-- OVERVIEW TAB -->
+          <div class="tab-content active" id="overview">
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="info">
+                  <h4>Total Penjualan</h4>
+                  <div class="num" id="totalSales">Rp 0</div>
+                  <div class="trend" id="salesTrend">&nbsp;</div>
+                </div>
+                <div class="icon icon-purple"><i class="fas fa-money-bill-wave"></i></div>
+              </div>
+              <div class="stat-card">
+                <div class="info">
+                  <h4>Total Transaksi</h4>
+                  <div class="num" id="totalTx">0</div>
+                  <div class="trend" id="txTrend">&nbsp;</div>
+                </div>
+                <div class="icon icon-pink"><i class="fas fa-receipt"></i></div>
+              </div>
+              <div class="stat-card">
+                <div class="info">
+                  <h4>Produk Aktif</h4>
+                  <div class="num" id="totalProd">0</div>
+                  <div class="trend" id="prodTrend">&nbsp;</div>
+                </div>
+                <div class="icon icon-orange"><i class="fas fa-box"></i></div>
+              </div>
+              <div class="stat-card">
+                <div class="info">
+                  <h4>Pesanan Menunggu</h4>
+                  <div class="num" id="totalPending">0</div>
+                  <div class="trend" id="pendingTrend">&nbsp;</div>
+                </div>
+                <div class="icon icon-green"><i class="fas fa-hourglass-half"></i></div>
+              </div>
+            </div>
+            <div class="chart-row">
+              <div class="chart-box">
+                <h3><i class="fas fa-chart-column"></i> Penjualan 6 Bulan Terakhir</h3>
+                <div class="chart-wrap"><canvas id="salesChart"></canvas></div>
+              </div>
+              <div class="chart-box">
+                <h3><i class="fas fa-chart-pie"></i> Penjualan per Kategori</h3>
+                <div class="chart-wrap"><canvas id="categoryChart"></canvas></div>
+              </div>
+            </div>
+            <div class="chart-box">
+              <h3><i class="fas fa-trophy"></i> 5 Produk Terlaris</h3>
+              <div class="chart-wrap short"><canvas id="topChart"></canvas></div>
+            </div>
+          </div>
+
+          <!-- PRODUK TAB -->
+          <div class="tab-content" id="adminProducts">
+            <div class="upload-area">
+              <h3><i class="fas fa-box"></i> Daftar Produk <span id="productCount" class="count-pill">0</span></h3>
+              <div class="product-list" id="adminProductList"></div>
+            </div>
+          </div>
+
+          <!-- UPLOAD TAB -->
+          <div class="tab-content" id="upload">
+            <div class="upload-area">
+              <h3><i class="fas fa-cloud-arrow-up"></i> Tambah Produk Baru</h3>
+              <form class="upload-form" id="productForm" onsubmit="submitProduct(event)">
+                <input type="text" id="pName" placeholder="Nama produk" maxlength="80" required>
+                <select id="pCategory" required></select>
+                <input type="number" id="pPrice" placeholder="Harga (Rp)" min="0" required>
+                <input type="number" id="pOldPrice" placeholder="Harga coret / sebelum diskon (opsional)" min="0">
+                <input type="number" id="pStock" placeholder="Stok" min="0" value="10" required>
+                <input type="text" id="pBadge" placeholder="Label, mis. Terlaris / Baru (opsional)" maxlength="20">
+                <div class="barcode-field">
+                  <input type="text" id="pBarcode" placeholder="Barcode (opsional) - ketik, scan, atau pakai kamera" maxlength="30" inputmode="numeric">
+                  <button type="button" class="scan-mini" onclick="openScanner('fill')" title="Scan dengan kamera"><i class="fas fa-camera"></i></button>
+                </div>
+                <textarea id="pDesc" placeholder="Deskripsi singkat produk" maxlength="200"></textarea>
+                <div class="file-drop" style="grid-column:1/-1" onclick="document.getElementById('pImage').click()">
+                  <i class="fas fa-image"></i>
+                  <p id="fileLabel">Klik untuk pilih foto produk (JPG, PNG, WEBP, GIF - maks. 5 MB)</p>
+                  <img id="previewImg" alt="Pratinjau foto produk">
+                </div>
+                <input type="file" id="pImage" accept="image/png,image/jpeg,image/webp,image/gif" style="display:none" onchange="previewFile(this)">
+                <button type="submit" id="productSubmit"><i class="fas fa-save"></i> Simpan Produk</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- LAPORAN TAB -->
+          <div class="tab-content" id="report">
+            <div class="report-actions">
+              <input type="month" id="reportMonth" class="month-input" onchange="loadReport()">
+              <button onclick="loadReport()"><i class="fas fa-rotate"></i> Muat Ulang</button>
+              <button class="orange" onclick="downloadReportPDF()"><i class="fas fa-file-pdf"></i> Laporan PDF</button>
+              <button class="green" onclick="downloadReportCSV()"><i class="fas fa-file-csv"></i> Ekspor CSV</button>
+            </div>
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="info"><h4>Omzet Bulan Ini</h4><div class="num" id="rpSales">Rp 0</div></div>
+                <div class="icon icon-purple"><i class="fas fa-coins"></i></div>
+              </div>
+              <div class="stat-card">
+                <div class="info"><h4>Transaksi Selesai</h4><div class="num" id="rpCount">0</div></div>
+                <div class="icon icon-green"><i class="fas fa-circle-check"></i></div>
+              </div>
+              <div class="stat-card">
+                <div class="info"><h4>Rata-rata / Transaksi</h4><div class="num" id="rpAvg">Rp 0</div></div>
+                <div class="icon icon-orange"><i class="fas fa-calculator"></i></div>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table class="report-table">
+                <thead>
+                  <tr><th>Invoice</th><th>Tanggal</th><th>Pelanggan</th><th>Item</th><th>Total</th><th>Status</th><th>Aksi</th></tr>
+                </thead>
+                <tbody id="reportBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- INTEGRASI TAB -->
+          <div class="tab-content" id="integrations">
+            <div class="upload-area">
+              <h3><i class="fas fa-plug"></i> Pengaturan Toko &amp; Integrasi Google / WhatsApp</h3>
+              <form class="upload-form" id="settingsForm" onsubmit="saveSettings(event)">
+                <input type="text" id="sName" placeholder="Nama toko" maxlength="60">
+                <input type="text" id="sWa" placeholder="Nomor WhatsApp (mis. 6281234567890)" inputmode="numeric">
+                <input type="text" id="sAddress" placeholder="Alamat toko" maxlength="150">
+                <input type="text" id="sPhone" placeholder="Telepon tampilan (mis. +62 812-3456-7890)" maxlength="30">
+                <input type="text" id="sHours" placeholder="Jam operasional" maxlength="80">
+                <input type="email" id="sEmail" placeholder="Email toko" maxlength="80">
+                <input type="url" id="sDrive" placeholder="Link Google Drive (katalog)">
+                <input type="url" id="sPhotos" placeholder="Link Google Photos (galeri)">
+                <input type="url" id="sMapsEmbed" placeholder="Link embed Google Maps (https://www.google.com/maps/embed?...)" style="grid-column:1/-1">
+                <button type="submit"><i class="fas fa-floppy-disk"></i> Simpan Pengaturan</button>
+              </form>
+            </div>
+            <div class="upload-area">
+              <h3><i class="fas fa-key"></i> Ganti Password Admin</h3>
+              <form class="upload-form" onsubmit="changePassword(event)">
+                <input type="password" id="pwOld" placeholder="Password lama" autocomplete="current-password" required>
+                <input type="password" id="pwNew" placeholder="Password baru (min. 8 karakter)" minlength="8" autocomplete="new-password" required>
+                <button type="submit"><i class="fas fa-lock"></i> Ganti Password</button>
+              </form>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================
+       ORDER MODAL (PESAN VIA WHATSAPP)
+  ============================================ -->
+  <div class="modal" id="orderModal">
+    <div class="login-box">
+      <div class="login-icon wa-icon"><i class="fab fa-whatsapp"></i></div>
+      <h2>Pesan via WhatsApp</h2>
+      <p id="orderProductInfo"></p>
+      <input type="text" id="orderName" placeholder="Nama Anda" maxlength="60">
+      <input type="number" id="orderQty" min="1" max="99" value="1" placeholder="Jumlah">
+      <p class="order-total" id="orderTotal"></p>
+      <button class="btn-wa" onclick="submitOrder()"><i class="fab fa-whatsapp"></i> Kirim Pesanan</button>
+      <br>
+      <button class="btn-admin btn-cancel" onclick="closeModal('orderModal')"><i class="fas fa-arrow-left"></i> Batal</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ============================================
+       SCRIPTS
+  ============================================ -->
+  <script src="static/js/static-store.js"></script>
+</body>
+</html>
